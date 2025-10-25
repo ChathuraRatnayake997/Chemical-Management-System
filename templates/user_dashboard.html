@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Chemical Inventory</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Formula</th>
+                <th>CAS Number</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for chemical in chemicals %}
+            <tr>
+                <td>{{ chemical[1] }}</td>
+                <td>{{ chemical[2] }}</td>
+                <td>{{ chemical[3] }}</td>
+                <td>{{ chemical[4] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No chemicals found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

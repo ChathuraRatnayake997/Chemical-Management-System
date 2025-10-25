@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Add Chemical Form -->
+    <div class="card">
+        <h3>Add New Chemical</h3>
+        <form action="{{ url_for('add_chemical') }}" method="POST">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="formula">Formula</label>
+                <input type="text" name="formula">
+            </div>
+            <div class="form-group">
+                <label for="cas_number">CAS Number</label>
+                <input type="text" name="cas_number">
+            </div>
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input type="text" name="quantity">
+            </div>
+            <button type="submit" class="btn btn-primary">Add Chemical</button>
+        </form>
+    </div>
+
+    <!-- Create User Form -->
+    <div class="card">
+        <h3>Create New User</h3>
+        <form action="{{ url_for('add_user') }}" method="POST">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="role">Role</label>
+                <select name="role">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Create User</button>
+        </form>
+    </div>
+</div>
+
+<!-- Chemical List -->
+<div class="card full-width">
+    <h3>Chemical Inventory</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Formula</th>
+                <th>CAS Number</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for chemical in chemicals %}
+            <tr>
+                <td>{{ chemical[1] }}</td>
+                <td>{{ chemical[2] }}</td>
+                <td>{{ chemical[3] }}</td>
+                <td>{{ chemical[4] }}</td>
+                <td>
+                    <form action="{{ url_for('delete_chemical', chemical_id=chemical[0]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this chemical?');">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No chemicals found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- User List -->
+<div class="card full-width">
+    <h3>User Management</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user[1] }}</td>
+                <td>{{ user[2] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
